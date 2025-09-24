@@ -35,7 +35,6 @@ pub fn main() !void {
             return err;
         };
         const segment = regex.str_slice(input[start..end], matches[1]);
-        std.debug.print("{s}\n", .{segment});
 
         if (segment[0] == 'm') {
             const value = try mul_value(&mul_re, segment);

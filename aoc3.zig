@@ -10,6 +10,7 @@ pub fn main() !void {
     defer input_file.close();
 
     const input = try input_file.readToEndAlloc(allocator, std.math.maxInt(usize));
+    defer allocator.free(input);
 
     var cmd_re = try regex.Regex.init(allocator, "(do\\(\\)|don't\\(\\)|mul\\([0-9]+,[0-9]+\\))");
     defer cmd_re.deinit();

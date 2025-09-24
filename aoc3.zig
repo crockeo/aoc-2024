@@ -34,19 +34,18 @@ pub fn main() !void {
             }
             return err;
         };
-        const segment = regex.str_slice(input[start..end], matches[1]);
 
-        if (segment[0] == 'm') {
-            const value = try mul_value(&mul_re, segment);
+        if (matches[1][0] == 'm') {
+            const value = try mul_value(&mul_re, matches[1]);
             part1_total += value;
             if (enabled) {
                 part2_total += value;
             }
         }
-        if (std.mem.eql(u8, segment, "do()")) {
+        if (std.mem.eql(u8, matches[1], "do()")) {
             enabled = true;
         }
-        if (std.mem.eql(u8, segment, "don't()")) {
+        if (std.mem.eql(u8, matches[1], "don't()")) {
             enabled = false;
         }
         start = end;
@@ -57,7 +56,7 @@ pub fn main() !void {
 
 fn mul_value(mul_re: *regex.Regex, segment: []const u8) !u32 {
     const matches = try mul_re.match(segment);
-    const num1 = try std.fmt.parseInt(u32, regex.str_slice(segment, matches[1]), 10);
-    const num2 = try std.fmt.parseInt(u32, regex.str_slice(segment, matches[2]), 10);
+    const num1 = try std.fmt.parseInt(u32, matches[1], 10);
+    const num2 = try std.fmt.parseInt(u32, matches[2], 10);
     return num1 * num2;
 }
